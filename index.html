@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remote Classroom for Rural Colleges</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #3498db;
+            --secondary: #2ecc71;
+            --accent: #f39c12;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --danger: #e74c3c;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #27ae60;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 800 400"><rect fill="%233498db" width="800" height="400"/><path fill="%232980b9" fill-opacity="0.4" d="M0 192L26.7 202.7C53.3 213 107 235 160 234.7C213.3 235 267 213 320 197.3C373.3 181 427 171 480 186.7C533.3 203 587 245 640 250.7C693.3 256 747 224 773.3 208L800 192L800 401L773.3 401C746.7 401 693 401 640 401C586.7 401 533 401 480 401C426.7 401 373 401 320 401C266.7 401 213 401 160 401C106.7 401 53 401 27 401L0 401Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            color: white;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--dark);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .feature-icon {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        /* Login Form */
+        .login-container {
+            max-width: 400px;
+            margin: 40px auto;
+            padding: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .user-type-selector {
+            display: flex;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .user-type {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            background-color: #eee;
+            cursor: pointer;
+        }
+        
+        .user-type.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        /* Classroom Demo */
+        .classroom {
+            display: none;
+            padding: 20px 0;
+        }
+        
+        .class-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .video-container {
+            background-color: #000;
+            height: 400px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .class-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .chat-container {
+            height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .message {
+            margin-bottom: 10px;
+            padding: 8px;
+            border-radius: 4px;
+        }
+        
+        .message.teacher {
+            background-color: #e3f2fd;
+        }
+        
+        .message.student {
+            background-color: #e8f5e9;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .video-container {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">Remote Classroom</div>
+            <nav>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#login">Login</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Remote Classroom for Rural Colleges</h1>
+            <p>Bridging the educational gap with technology that works even with limited internet connectivity</p>
+            <a href="#login" class="btn">Get Started</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Key Features</h2>
+            <div class="features-grid">
+                <div class="card feature-card">
+                    <div class="feature-icon">📹</div>
+                    <h3>Live Classes</h3>
+                    <p>Real-time video lectures with adaptive quality based on available bandwidth</p>
+                </div>
+                <div class="card feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h3>Interactive Quizzes</h3>
+                    <p>Engage students with polls and quizzes during live sessions</p>
+                </div>
+                <div class="card feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Discussion Forum</h3>
+                    <p>Platform for student-teacher and peer-to-peer interaction</p>
+                </div>
+                <div class="card feature-card">
+                    <div class="feature-icon">📁</div>
+                    <h3>Downloadable Material</h3>
+                    <p>Notes, assignments, and recordings available for offline access</p>
+                </div>
+                <div class="card feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Teacher Dashboard</h3>
+                    <p>Upload materials, manage schedules, and track student progress</p>
+                </div>
+                <div class="card feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Secure Access</h3>
+                    <p>JWT-based authentication for students and teachers</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Section -->
+    <section id="login">
+        <div class="container">
+            <h2 class="section-title">Login to Your Account</h2>
+            <div class="card login-container">
+                <div class="user-type-selector">
+                    <div class="user-type active" data-type="student">Student</div>
+                    <div class="user-type" data-type="teacher">Teacher</div>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password">
+                </div>
+                <button class="btn" id="login-btn">Login</button>
+                <p style="text-align: center; margin-top: 15px;">
+                    Demo: Use any email/password to test
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Classroom Demo (Hidden initially) -->
+    <section class="classroom" id="classroom">
+        <div class="container">
+            <div class="class-header">
+                <h2>Mathematics 101 - Live Session</h2>
+                <div>
+                    <span id="connection-status">🟢 Online</span>
+                    <button class="btn" id="logout-btn">Logout</button>
+                </div>
+            </div>
+            
+            <div class="video-container">
+                <div>Live Video Stream (Simulated)</div>
+            </div>
+            
+            <div class="class-controls">
+                <button class="btn" id="quiz-btn">Start Quiz</button>
+                <button class="btn" id="material-btn">Download Materials</button>
+                <button class="btn btn-secondary" id="offline-btn">Go Offline</button>
+            </div>
+            
+            <h3>Class Chat</h3>
+            <div class="chat-container" id="chat-container">
+                <div class="message teacher">
+                    <strong>Professor Sharma:</strong> Welcome everyone to today's class on Algebra!
+                </div>
+                <div class="message student">
+                    <strong>Student:</strong> Good morning, Professor!
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <input type="text" id="chat-input" placeholder="Type your message...">
+                <button class="btn" id="send-btn">Send</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background-color: var(--dark); color: white; padding: 30px 0; margin-top: 50px;">
+        <div class="container">
+            <p style="text-align: center;">© 2025 Remote Classroom for Rural Colleges | Smart India Hackathon 2025</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // User type selection
+            const userTypes = document.querySelectorAll('.user-type');
+            userTypes.forEach(type => {
+                type.addEventListener('click', function() {
+                    userTypes.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Login functionality
+            const loginBtn = document.getElementById('login-btn');
+            const logoutBtn = document.getElementById('logout-btn');
+            const loginSection = document.getElementById('login');
+            const classroomSection = document.getElementById('classroom');
+            
+            loginBtn.addEventListener('click', function() {
+                // Simple demo login - no actual validation
+                loginSection.style.display = 'none';
+                classroomSection.style.display = 'block';
+                
+                // Store login state in localStorage for demo purposes
+                localStorage.setItem('loggedIn', 'true');
+            });
+            
+            logoutBtn.addEventListener('click', function() {
+                loginSection.style.display = 'block';
+                classroomSection.style.display = 'none';
+                localStorage.removeItem('loggedIn');
+            });
+            
+            // Check if user was already logged in (for demo refresh)
+            if (localStorage.getItem('loggedIn') === 'true') {
+                loginSection.style.display = 'none';
+                classroomSection.style.display = 'block';
+            }
+            
+            // Chat functionality
+            const chatContainer = document.getElementById('chat-container');
+            const chatInput = document.getElementById('chat-input');
+            const sendBtn = document.getElementById('send-btn');
+            
+            function addMessage(sender, message, isTeacher = false) {
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('message');
+                messageDiv.classList.add(isTeacher ? 'teacher' : 'student');
+                messageDiv.innerHTML = `<strong>${sender}:</strong> ${message}`;
+                chatContainer.appendChild(messageDiv);
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }
+            
+            sendBtn.addEventListener('click', function() {
+                if (chatInput.value.trim() !== '') {
+                    const userType = document.querySelector('.user-type.active').dataset.type;
+                    const sender = userType === 'teacher' ? 'Professor Sharma' : 'Student';
+                    addMessage(sender, chatInput.value, userType === 'teacher');
+                    chatInput.value = '';
+                }
+            });
+            
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendBtn.click();
+                }
+            });
+            
+            // Quiz simulation
+            const quizBtn = document.getElementById('quiz-btn');
+            quizBtn.addEventListener('click', function() {
+                const question = "What is the value of π (pi) approximately?";
+                const options = ["3.14", "2.71", "1.62", "4.13"];
+                
+                if (confirm(`Quiz: ${question}\n\nOptions: ${options.join(', ')}\n\nOK to see correct answer?`)) {
+                    alert("Correct answer: 3.14");
+                    addMessage("System", "Quiz results: 85% of students answered correctly", true);
+                }
+            });
+            
+            // Offline mode simulation
+            const offlineBtn = document.getElementById('offline-btn');
+            const connectionStatus = document.getElementById('connection-status');
+            
+            offlineBtn.addEventListener('click', function() {
+                if (connectionStatus.textContent === '🟢 Online') {
+                    connectionStatus.textContent = '🔴 Offline';
+                    offlineBtn.textContent = 'Go Online';
+                    addMessage("System", "You are now offline. Content is available for offline use.", true);
+                } else {
+                    connectionStatus.textContent = '🟢 Online';
+                    offlineBtn.textContent = 'Go Offline';
+                    addMessage("System", "You are back online. Syncing data...", true);
+                }
+            });
+            
+            // Download materials simulation
+            const materialBtn = document.getElementById('material-btn');
+            materialBtn.addEventListener('click', function() {
+                alert("Downloading course materials...\n\nAvailable for offline access in your library.");
+                addMessage("System", "Course materials downloaded for offline use", true);
+            });
+        });
+    </script>
+</body>
+</html>
